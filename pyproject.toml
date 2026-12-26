@@ -14,7 +14,7 @@ dependencies = ["PyYAML>=6.0"]
 keywords = ["sigma", "detection-engineering", "detection-as-code", "siem", "security", "regression", "diff"]
 
 [project.optional-dependencies]
-dev = ["mypy>=1.11", "pytest>=8.2", "ruff>=0.6"]
+dev = ["mypy>=1.11", "pytest>=8.2", "ruff>=0.6", "types-PyYAML"]
 
 [project.scripts]
 sigma-shift = "sigma_shift.cli:main"
