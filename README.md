@@ -101,6 +101,12 @@ Most rules take a hundredth of a second, the longest ones with hundreds of value
 [sigma-holes](https://github.com/azimkhanrazdva/sigma-holes) looks at the exclusions of a single version and shows which
 ones an attacker can satisfy.
 
+## Related tools
+
+- [sigma-review](https://github.com/azimkhanrazdva/sigma-review): sigma-shift, sigma-holes and sigma-overlap together as a GitHub Action
+- [sigma-holes](https://github.com/azimkhanrazdva/sigma-holes): exclusions in Sigma rules that an attacker can use
+- [sigma-overlap](https://github.com/azimkhanrazdva/sigma-overlap): Sigma rules that are completely inside another rule
+
 ## Кратко по-русски
 
 Инструмент сравнивает две версии Sigma-правила по смыслу. Он показывает пример события, которое старая версия ловила, а
