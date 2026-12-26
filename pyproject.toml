@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-shift"
+description = "Show which events a changed Sigma rule no longer catches, with an example event for each"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = ["PyYAML>=6.0"]
+keywords = ["sigma", "detection-engineering", "detection-as-code", "siem", "security", "regression", "diff"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pytest>=8.2", "ruff>=0.6"]
+
+[project.scripts]
+sigma-shift = "sigma_shift.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "sigma_shift.__version__" }
+
+[tool.setuptools.package-data]
+sigma_shift = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]
+"benchmarks/*" = ["S311"]
+
+[tool.mypy]
+strict = true
+packages = ["sigma_shift"]
